@@ -1,0 +1,105 @@
+{
+                        "description": "APP cycler with space_fn layer",
+                        "manipulators": [
+                            {
+                                "conditions": [
+                                    {
+                                        "name": "spacefn_mode",
+                                        "type": "variable_if",
+                                        "value": 1
+                                    }
+                                ],
+                                "from": {
+                                    "key_code": "grave_accent_and_tilde",
+                                    "modifiers": { "optional": ["any"] }
+                                },
+                                "to": [{ "shell_command": "/bin/zsh -lc '$HOME/bin/app-cycle enable'" }],
+                                "type": "basic"
+                            },
+                            {
+                                "conditions": [
+                                    {
+                                        "name": "spacefn_mode",
+                                        "type": "variable_if",
+                                        "value": 1
+                                    }
+                                ],
+                                "from": {
+                                    "key_code": "escape",
+                                    "modifiers": { "optional": ["any"] }
+                                },
+                                "to": [{ "shell_command": "/bin/zsh -lc '$HOME/bin/app-cycle disable'" }],
+                                "type": "basic"
+                            },
+                            {
+                                "conditions": [
+                                    {
+                                        "name": "spacefn_mode",
+                                        "type": "variable_if",
+                                        "value": 1
+                                    }
+                                ],
+                                "from": {
+                                    "key_code": "right_command",
+                                    "modifiers": { "optional": ["any"] }
+                                },
+                                "to": [{ "shell_command": "/bin/zsh -lc '$HOME/bin/app-cycle add'" }],
+                                "type": "basic"
+                            },
+                            {
+                                "conditions": [
+                                    {
+                                        "name": "spacefn_mode",
+                                        "type": "variable_if",
+                                        "value": 1
+                                    },
+                                    {
+                                        "name": "app_cycle_enabled",
+                                        "type": "variable_if",
+                                        "value": 1
+                                    }
+                                ],
+                                "from": {
+                                    "key_code": "left_command",
+                                    "modifiers": { "optional": ["any"] }
+                                },
+                                "to": [{ "shell_command": "/bin/zsh -lc '$HOME/bin/app-cycle remove'" }],
+                                "type": "basic"
+                            },
+
+                            {
+                              "type": "basic",
+                              "conditions": [
+                                {
+                                  "name": "app_cycle_enabled",
+                                  "type": "variable_if",
+                                  "value": 1
+                                }
+                              ],
+                              "from": {
+                                "key_code": "spacebar",
+                                "modifiers": { "mandatory": ["option", "command", "control", "shift"] }
+                                },
+                              "to": [{ "shell_command": "/bin/zsh -lc '$HOME/bin/app-cycle cycle-next'" }]
+                                
+                            },
+
+                            {
+                                "conditions": [
+                                    {
+                                        "name": "app_cycle_enabled",
+                                        "type": "variable_unless",
+                                        "value": 1
+                                    }
+                                ],
+                                "from": {
+                                    "key_code": "spacebar",
+                                    "modifiers": { "mandatory": ["option", "command", "control", "shift"] }
+                                },
+                                "parameters": { "basic.to_delayed_action_delay_milliseconds": 0 },
+                                "to": [ { "key_code": "tab", "modifiers": ["command"] } ],
+                                "to_after_key_up": [{ "key_code": "vk_none" }],
+                                "type": "basic"
+                            }
+                        ]
+                    },
